@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZeyNotion | Yazı ve Liste Yönetim Paneli</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #7c3aed;
+      --border: #e5e7eb;
+      --soft: #f8f7ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .top h1 { font-size: 1.7rem; }
+    .top h1 span { color: var(--accent); }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-danger {
+      color: #b91c1c;
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 { font-size: 1.2rem; margin-bottom: 0.9rem; }
+    label { display: block; font-weight: 600; font-size: 0.9rem; margin: 0.75rem 0 0.3rem; }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    textarea { min-height: 180px; resize: vertical; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; }
+    .list-row { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .post-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.6rem;
+      background: var(--soft);
+    }
+    .hint { font-size: 0.85rem; color: var(--muted); margin-top: 0.35rem; }
+    .status {
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      font-weight: 500;
+      display: none;
+    }
+    .status.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .status.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.2rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1>Zey<span>Notion</span> Paneli</h1>
+      <a class="btn" href="/">← Canlı Siteyi Gör</a>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div class="card">
+      <h2>1. GitHub Bağlantısı (Otomatik Yayın İçin)</h2>
+      <label for="ghToken">GitHub Personal Access Token (Fine-grained veya Classic repo yetkili)</label>
+      <input type="password" id="ghToken" placeholder="ghp_... veya github_pat_...">
+      <p class="hint">İstersen token girmeden de aşağıdan güncel <strong>data.json</strong> kodunu kopyalayıp GitHub'a yapıştırabilirsin. Token girersen "GitHub'a Doğrudan Gönder" butonuna bastığında doğrudan <code>zeynotion/zeynotion.github.io</code> deposuna kaydeder.</p>
+    </div>
+
+    <div class="card">
+      <h2>2. Mevcut Yazılar</h2>
+      <div id="postsList"></div>
+      <button class="btn" type="button" onclick="newPostForm()">+ Yeni Yazı Oluştur</button>
+    </div>
+
+    <div class="card">
+      <h2 id="editorHeading">3. Yeni Yazı Yaz / Düzenle</h2>
+      <input type="hidden" id="editIndex" value="-1">
+      <div class="grid-2">
+        <div>
+          <label for="postTitle">Başlık</label>
+          <input type="text" id="postTitle" placeholder="Örn: Pride and Prejudice Üzerine Notlar">
+        </div>
+        <div>
+          <label for="postCategory">Kategori</label>
+          <input type="text" id="postCategory" placeholder="Kitap İncelemesi / Film / Dizi">
+        </div>
+      </div>
+      <label for="postSubtitle">Alt Etiket / Tarih Notu</label>
+      <input type="text" id="postSubtitle" placeholder="Örn: Kasım 2026 • İlk Okuma">
+
+      <label for="postCallout">Giriş Vurgu Kutusu (İsteğe Bağlı)</label>
+      <input type="text" id="postCallout" placeholder="Yazının başında öne çıkacak kısa özet cümlesi...">
+
+      <label for="postBody">Yazı Metni</label>
+      <textarea id="postBody" placeholder="### Alt Başlık&#10;&#10;Paragrafın buraya...&#10;&#10;- **Kalın Başlık:** Madde açıklaması"></textarea>
+      <p class="hint">Satır başında <code>### </code> yazarsan alt başlık, <code>- </code> yazarsan madde işareti olur. <code>**metin**</code> kalın, <code>*metin*</code> italik yapar.</p>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="button" onclick="savePostToState()">Yazıyı Taslağa Kaydet</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. İzlenecekler &amp; Okunanlar Listeleri</h2>
+      <div class="grid-2">
+        <div>
+          <label>İzlenecekler</label>
+          <div id="watchEditor"></div>
+          <button class="btn" type="button" onclick="addListRow('watchlist')">+ İzlenecek Ekle</button>
+        </div>
+        <div>
+          <label>Okunanlar</label>
+          <div id="readEditor"></div>
+          <button class="btn" type="button" onclick="addListRow('readlist')">+ Okunan Ekle</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5. Yayınla</h2>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" onclick="publishToGitHub()">GitHub'a Doğrudan Gönder (Yayınla)</button>
+        <button class="btn" type="button" onclick="copyJsonOutput()">Güncel data.json Kodunu Kopyala</button>
+      </div>
+      <label for="jsonPreview">Oluşan data.json Çıktısı</label>
+      <textarea id="jsonPreview" readonly style="min-height:130px; font-family: monospace; font-size:0.82rem;"></textarea>
+    </div>
+  </div>
+
+  <script>
+    const OWNER = 'zeynotion';
+    const REPO = 'zeynotion.github.io';
+    const FILE_PATH = 'content/data.json';
+
+    let siteData = { posts: [], watchlist: [], readlist: [] };
+    let currentSha = null;
+
+    function showStatus(msg, isError = false) {
+      const el = document.getElementById('status');
+      el.textContent = msg;
+      el.className = 'status ' + (isError ? 'err' : 'ok');
+    }
+
+    async function initPanel() {
+      const savedToken = sessionStorage.getItem('zeynotion_gh_token');
+      if (savedToken) document.getElementById('ghToken').value = savedToken;
+
+      document.getElementById('ghToken').addEventListener('input', (e) => {
+        sessionStorage.setItem('zeynotion_gh_token', e.target.value.trim());
+      });
+
+      try {
+        const res = await fetch(`../${FILE_PATH}?t=${Date.now()}`);
+        siteData = await res.json();
+      } catch (e) {
+        siteData = { posts: [], watchlist: [], readlist: [] };
+      }
+
+      renderPostsList();
+      renderListEditors();
+      refreshJsonPreview();
+    }
+
+    function renderPostsList() {
+      const box = document.getElementById('postsList');
+      if (!siteData.posts.length) {
+        box.innerHTML = '<p class="hint">Henüz yazı yok.</p>';
+        return;
+      }
+      box.innerHTML = siteData.posts.map((p, i) => `
+        <div class="post-item">
+          <div>
+            <strong>${p.title}</strong>
+            <div class="hint">${p.category || 'Genel'}</div>
+          </div>
+          <div style="display:flex; gap:0.4rem;">
+            <button class="btn" type="button" onclick="editPost(${i})">Düzenle</button>
+            <button class="btn btn-danger" type="button" onclick="deletePost(${i})">Sil</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function newPostForm() {
+      document.getElementById('editIndex').value = '-1';
+      document.getElementById('editorHeading').textContent = '3. Yeni Yazı Yaz';
+      document.getElementById('postTitle').value = '';
+      document.getElementById('postCategory').value = '';
+      document.getElementById('postSubtitle').value = '';
+      document.getElementById('postCallout').value = '';
+      document.getElementById('postBody').value = '';
+    }
+
+    function editPost(index) {
+      const p = siteData.posts[index];
+      document.getElementById('editIndex').value = String(index);
+      document.getElementById('editorHeading').textContent = '3. Yazıyı Düzenle';
+      document.getElementById('postTitle').value = p.title || '';
+      document.getElementById('postCategory').value = p.category || '';
+      document.getElementById('postSubtitle').value = p.subtitle || '';
+      document.getElementById('postCallout').value = p.callout || '';
+      document.getElementById('postBody').value = p.body || '';
+      document.getElementById('editorHeading').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function deletePost(index) {
+      siteData.posts.splice(index, 1);
+      renderPostsList();
+      refreshJsonPreview();
+      showStatus('Yazı taslaktan kaldırıldı. Yayınlamak için alttaki butona bas.');
+    }
+
+    function savePostToState() {
+      const title = document.getElementById('postTitle').value.trim();
+      const body = document.getElementById('postBody').value;
+      if (!title) {
+        showStatus('Lütfen bir yazı başlığı gir.', true);
+        return;
+      }
+
+      const postObj = {
+        title,
+        category: document.getElementById('postCategory').value.trim(),
+        subtitle: document.getElementById('postSubtitle').value.trim(),
+        callout: document.getElementById('postCallout').value.trim(),
+        body
+      };
+
+      const idx = parseInt(document.getElementById('editIndex').value, 10);
+      if (idx >= 0) {
+        siteData.posts[idx] = postObj;
+      } else {
+        siteData.posts.unshift(postObj);
+      }
+
+      renderPostsList();
+      refreshJsonPreview();
+      showStatus('Yazı taslağa eklendi! Şimdi "GitHub\'a Doğrudan Gönder" ile yayınlayabilirsin.');
+    }
+
+    function renderListEditors() {
+      renderSingleList('watchlist', 'watchEditor');
+      renderSingleList('readlist', 'readEditor');
+    }
+
+    function renderSingleList(key, targetId) {
+      const container = document.getElementById(targetId);
+      const items = siteData[key] || [];
+      container.innerHTML = items.map((item, idx) => `
+        <div class="list-row">
+          <input type="text" placeholder="Başlık" value="${(item.title || '').replace(/"/g, '&quot;')}" oninput="updateListItem('${key}', ${idx}, 'title', this.value)">
+          <input type="text" placeholder="Kısa not" value="${(item.note || '').replace(/"/g, '&quot;')}" oninput="updateListItem('${key}', ${idx}, 'note', this.value)">
+          <button class="btn btn-danger" type="button" onclick="removeListItem('${key}', ${idx})">×</button>
+        </div>
+      `).join('');
+    }
+
+    function addListRow(key) {
+      siteData[key] = siteData[key] || [];
+      siteData[key].push({ title: '', note: '' });
+      renderListEditors();
+      refreshJsonPreview();
+    }
+
+    function updateListItem(key, idx, field, val) {
+      siteData[key][idx][field] = val;
+      refreshJsonPreview();
+    }
+
+    function removeListItem(key, idx) {
+      siteData[key].splice(idx, 1);
+      renderListEditors();
+      refreshJsonPreview();
+    }
+
+    function getCleanedData() {
+      return {
+        posts: siteData.posts,
+        watchlist: (siteData.watchlist || []).filter(x => x.title && x.title.trim()),
+        readlist: (siteData.readlist || []).filter(x => x.title && x.title.trim())
+      };
+    }
+
+    function refreshJsonPreview() {
+      document.getElementById('jsonPreview').value = JSON.stringify(getCleanedData(), null, 2);
+    }
+
+    function copyJsonOutput() {
+      refreshJsonPreview();
+      const ta = document.getElementById('jsonPreview');
+      ta.select();
+      document.execCommand('copy');
+      showStatus('Güncel data.json kodu panoya kopyalandı!');
+    }
+
+    async function publishToGitHub() {
+      const token = document.getElementById('ghToken').value.trim();
+      if (!token) {
+        showStatus('Doğrudan göndermek için GitHub Token gir veya "Güncel data.json Kodunu Kopyala" butonunu kullan.', true);
+        return;
+      }
+
+      refreshJsonPreview();
+      const contentStr = JSON.stringify(getCleanedData(), null, 2);
+      const base64Content = btoa(unescape(encodeURIComponent(contentStr)));
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`;
+        const metaRes = await fetch(apiUrl, {
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+        });
+        if (metaRes.ok) {
+          const metaJson = await metaRes.json();
+          currentSha = metaJson.sha;
+        }
+
+        const putBody = {
+          message: 'Update ZeyNotion content via admin panel',
+          content: base64Content,
+          ...(currentSha ? { sha: currentSha } : {})
+        };
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(putBody)
+        });
+
+        if (!putRes.ok) {
+          const errData = await putRes.json();
+          throw new Error(errData.message || 'GitHub güncellemesi başarısız oldu.');
+        }
+
+        const updatedMeta = await putRes.json();
+        currentSha = updatedMeta.content.sha;
+        showStatus('Harika! İçerik GitHub\'a gönderildi; siten birkaç saniye içinde güncellenecek.');
+      } catch (err) {
+        showStatus('Hata: ' + err.message, true);
+      }
+    }
+
+    initPanel();
+  </script>
+</body>
+</html>
