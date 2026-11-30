@@ -13,19 +13,24 @@
       --accent: #7c3aed;
       --border: #e5e7eb;
       --tag-bg: #f3e8ff;
+      --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: var(--font-main);
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.75;
       padding: 2rem 1rem;
     }
+
     .container {
-      max-width: 740px;
+      max-width: 760px;
       margin: 0 auto;
     }
+
     header {
       text-align: center;
       padding: 2.5rem 1.5rem;
@@ -35,18 +40,22 @@
       margin-bottom: 2rem;
       box-shadow: 0 2px 10px rgba(0,0,0,0.03);
     }
+
     header h1 {
       font-size: 2.3rem;
       letter-spacing: -0.03em;
       margin-bottom: 0.5rem;
     }
+
     header h1 span { color: var(--accent); }
+
     header p {
       color: var(--muted);
       font-size: 1.05rem;
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
     }
+
     nav {
       display: flex;
       justify-content: center;
@@ -54,6 +63,7 @@
       margin-top: 1.25rem;
       flex-wrap: wrap;
     }
+
     nav a {
       text-decoration: none;
       color: var(--text);
@@ -65,11 +75,13 @@
       font-weight: 500;
       transition: all 0.2s;
     }
+
     nav a:hover {
       border-color: var(--accent);
       color: var(--accent);
     }
-    .post {
+
+    .post, .lists-section, .about {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -77,6 +89,7 @@
       margin-bottom: 2rem;
       box-shadow: 0 2px 10px rgba(0,0,0,0.03);
     }
+
     .meta {
       display: flex;
       gap: 0.6rem;
@@ -84,7 +97,9 @@
       margin-bottom: 0.8rem;
       font-size: 0.85rem;
       color: var(--muted);
+      flex-wrap: wrap;
     }
+
     .tag {
       background: var(--tag-bg);
       color: var(--accent);
@@ -92,11 +107,13 @@
       padding: 0.2rem 0.7rem;
       border-radius: 999px;
     }
+
     .post h2 {
       font-size: 1.65rem;
       line-height: 1.3;
       margin-bottom: 1rem;
     }
+
     .post h3 {
       font-size: 1.25rem;
       margin-top: 1.75rem;
@@ -105,6 +122,7 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 0.35rem;
     }
+
     .callout {
       background: #f8f7ff;
       border-left: 4px solid var(--accent);
@@ -114,20 +132,64 @@
       color: #374151;
       font-style: italic;
     }
-    ul {
+
+    .post ul {
       padding-left: 1.3rem;
       margin: 0.8rem 0;
     }
-    li { margin-bottom: 0.65rem; }
+
+    .post li { margin-bottom: 0.65rem; }
     p { margin-bottom: 1rem; }
-    .about {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.5rem 2rem;
-      margin-bottom: 2rem;
+
+    .lists-section h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0.4rem;
     }
+
+    .lists-subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .lists-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .list-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 1.3rem;
+    }
+
+    .list-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.8rem;
+      color: var(--accent);
+    }
+
+    .list-box ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .list-box li {
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.95rem;
+    }
+
+    .list-box li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
     .about h3 { margin-bottom: 0.5rem; font-size: 1.15rem; }
+
     footer {
       text-align: center;
       color: var(--muted);
@@ -143,51 +205,30 @@
       <p>Okuduklarım, izlediklerim ve üzerine düşündüklerim... Kitap sayfalarından ve ekranlardan geriye kalan kişisel notlar.</p>
       <nav>
         <a href="#yazilar">Son Yazılar</a>
+        <a href="#listeler">İzlenecekler &amp; Okunanlar</a>
         <a href="#hakkinda">Hakkında</a>
+        <a href="/admin/">Yazı Paneli</a>
       </nav>
     </header>
 
     <main id="yazilar">
-      <article class="post">
-        <div class="meta">
-          <span class="tag">Film İncelemesi</span>
-          <span>•</span>
-          <span>Canlı İzleme Günlüğü</span>
-        </div>
-        <h2>Captain America: Civil War — 113. Dakikada Taraf Değiştirten İzleme Günlüğü</h2>
-
-        <div class="callout">
-          Bu yazı iki bölümden oluşuyor: İlk kısım filmi <strong>1:53:24</strong> dakikasında durdurup Team Cap'i hapiste görünce sinirle yazdığım notlar; ikinci kısım ise film bittikten sonra fikirlerimin 180 derece değiştiği final değerlendirmem!
-        </div>
-
-        <h3>Bölüm 1: 1:53:24'e Kadar — "Ben Artık Team Cap'im!"</h3>
-        <p>Hem Robert Downey Jr.'ı hem de Iron Man'i çok severim ama <em>Civil War</em> izlerken bu noktaya kadar Tony'ye gerçekten katlanamadım. Ekibi hapiste görünce dayanamadım ve içimi döktüm:</p>
-        <ul>
-          <li><strong>Iron Man:</strong> Psikolojisini bir noktaya kadar anlıyorum ama Team Cap'i hapiste görünce bende empati tamamen bitti. <em>(Gerçi Endgame hatırına burada biraz susuyorum.)</em></li>
-          <li><strong>Captain America:</strong> Sana çok kızgınım Steve. Bucky eski dostun olabilir ama Avengers da senin ailen; kaç kere birbirinizin hayatını kurtardınız. Konuşarak çözmek yerine bu yolu seçmen yanlıştı.</li>
-          <li><strong>Bucky:</strong> Sana ne hissetmem gerektiğini hiç bilmiyorum; hem çok kızgınım hem de çok acıyorum.</li>
-          <li><strong>Wanda:</strong> Seni o kadar iyi anlıyorum ki, yaşadıklarından sonra karanlık tarafa geçsen bile seni asla suçlamazdım. Ayrıca güçleriyle tam bir haksız rekabet; Wanda olmasaydı Team Cap'in hiç şansı yoktu.</li>
-          <li><strong>Natasha:</strong> Artık tarafını net seçsen iyi olur, bir o yana bir bu yana geçmek hiç yakışmadı.</li>
-          <li><strong>Ant-Man &amp; Spider-Man:</strong> "Karınca" deyip geçiyorsun ama Ant-Man sahnede devleşti resmen! Tom Holland'ın Spider-Man'ini ilk kez böyle görünce de gurur doldum; ilk savaşına rağmen harikaydı.</li>
-          <li><strong>Hawkeye &amp; Vision:</strong> Hawkeye çizgisini hiç bozmuyor, helal olsun. Vision ise görev bilinciyle hareket etse de James'i neredeyse vuracak olması büyük hataydı.</li>
-          <li><strong>Black Panther:</strong> Baban öldü, öfken hakkındır ve çok karizmatik bir karakter ama bir dinlesen iyi olurdu çünkü asıl suçlu Bucky değildi.</li>
-        </ul>
-        <p><em>Küçük bir not: Ve Thor nerede dostlar?! Gözlerim bir Chris Hemsworth aramadı değil. Acaba Thor hangi tarafta yer alırdı, gerçekten çok merak ederdim.</em></p>
-
-        <h3>Bölüm 2: Film Bitti ve Görüşler 180 Derece Değişti!</h3>
-        <p>Filmi bitirdim ve Marvel senaristlerinin bizi nasıl ters köşeye yatırdığını gördüm: <strong>Sokovia Sözleşmeleri konusunda Cap'e hak verdim, ama iş Bucky meselesine gelince tamamen Iron Man'in tarafına geçtim.</strong></p>
-        <ul>
-          <li><strong>Tony Stark / Iron Man:</strong> Filmin sonunda sana o kadar üzüldüm ki bütün negatif duygularım uçup gitti. Özellikle <em>"So was I"</em> dediğin sahnede ben bile ağladım, kalbim parçalandı. Kalkanı geri alman da sonuna kadar hakkındı. Tek keşkem: Team Cap'i hapisten sen kurtarsaydın işte o zaman gözümde zirveye otururdun.</li>
-          <li><strong>Steve Rogers / Captain America:</strong> Öyle sonradan mektup yazarak kurtulamazsın Steve! Tony'nin anne ve babasının ölümüne rağmen nasıl hâlâ Bucky'nin yanında durup Tony'yi orada öylece bırakıp gidersin? <em>"İhtiyacın olduğunda hep gelirim"</em> sözü hiç inandırıcı gelmedi.</li>
-          <li><strong>Bucky:</strong> Baştaki bütün olumlu duygularımı yok ettin. Tony'ye durumu düzgünce anlatsaydınız eminim sizi anlardı; bir de <em>"Hepsini hatırlıyorum"</em> demen... Sondaki dondurulma kararı yerine yüzleşip bedelini ödemen gerekirdi.</li>
-          <li><strong>Black Panther:</strong> Orada ikiye bir kalmış, annesini ve babasını kaybetmiş bir adam var. Sen de babanı yeni kaybetmişken empati kurmak yerine nasıl Steve ve Bucky'ye yardım edersin, anlamakta zorlandım.</li>
-        </ul>
-
-        <h3>Genel Değerlendirme</h3>
-        <p>Kurgu tam tersi işleseydi muhtemelen önce Team Iron Man'i, sonra Team Cap'i desteklerdik; burada duygusal ağırlık finalde Iron Man'e verilmiş ama bence sonuna kadar hak etmiş (sonuçta o olmasaydı evrenin yarısı yoktu).</p>
-        <p>Açıkçası ben de kendime şaşırdım: Bucky'nin Stark ailesini öldürdüğü sahnede bile hâlâ suçu başkasına atacak bir ters köşe bekledim, <em>"şimdi birleşip asıl kötüyü yenecekler"</em> diye umdum. Film beni güzel ters köşeye yatırdı. Wanda'nın Stark nefretinin biraz daha derin çözülmesini isterdim ama genel olarak <em>Age of Ultron</em>'dan kesinlikle çok daha iyi, <em>Infinity War</em> ve <em>Endgame</em>'e giden yolda izlediğim en çarpıcı Marvel filmlerinden biriydi.</p>
-      </article>
+      <p style="text-align:center; color: var(--muted);">Yazılar yükleniyor...</p>
     </main>
+
+    <section id="listeler" class="lists-section">
+      <h2>İzlenecekler &amp; Okunanlar</h2>
+      <p class="lists-subtitle">Sıradaki izleme/okuma planlarım ve tamamladığım seçkilerden küçük notlar.</p>
+      <div class="lists-grid">
+        <div class="list-box">
+          <h3>İzlenecekler</h3>
+          <ul id="watchlist"></ul>
+        </div>
+        <div class="list-box">
+          <h3>Okunanlar</h3>
+          <ul id="readlist"></ul>
+        </div>
+      </div>
+    </section>
 
     <section id="hakkinda" class="about">
       <h3>ZeyNotion Nedir?</h3>
@@ -198,5 +239,82 @@
       © 2026 ZeyNotion — Kişisel Kültür &amp; Sanat Blogu
     </footer>
   </div>
+
+  <script>
+    function formatInline(text) {
+      return text
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>');
+    }
+
+    function renderBody(markdownText) {
+      const lines = (markdownText || '').split('\n');
+      let html = '';
+      let inList = false;
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          if (inList) {
+            html += '</ul>';
+            inList = false;
+          }
+          continue;
+        }
+        if (line.startsWith('### ')) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<h3>${formatInline(line.slice(4))}</h3>`;
+        } else if (line.startsWith('- ')) {
+          if (!inList) { html += '<ul>'; inList = true; }
+          html += `<li>${formatInline(line.slice(2))}</li>`;
+        } else {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<p>${formatInline(line)}</p>`;
+        }
+      }
+      if (inList) html += '</ul>';
+      return html;
+    }
+
+    async function loadSiteData() {
+      const postsContainer = document.getElementById('yazilar');
+      const watchContainer = document.getElementById('watchlist');
+      const readContainer = document.getElementById('readlist');
+
+      try {
+        const res = await fetch(`./content/data.json?t=${Date.now()}`);
+        const data = await res.json();
+
+        const posts = data.posts || [];
+        if (posts.length === 0) {
+          postsContainer.innerHTML = '<div class="post"><p>Henüz yazı eklenmemiş.</p></div>';
+        } else {
+          postsContainer.innerHTML = posts.map(post => `
+            <article class="post">
+              <div class="meta">
+                <span class="tag">${post.category || 'Yazı'}</span>
+                ${post.subtitle ? `<span>•</span><span>${post.subtitle}</span>` : ''}
+              </div>
+              <h2>${post.title}</h2>
+              ${post.callout ? `<div class="callout">${formatInline(post.callout)}</div>` : ''}
+              ${renderBody(post.body)}
+            </article>
+          `).join('');
+        }
+
+        watchContainer.innerHTML = (data.watchlist || []).map(item =>
+          `<li><strong>${item.title}</strong>${item.note ? ` — ${item.note}` : ''}</li>`
+        ).join('') || '<li>Henüz kayıt yok.</li>';
+
+        readContainer.innerHTML = (data.readlist || []).map(item =>
+          `<li><strong>${item.title}</strong>${item.note ? ` — ${item.note}` : ''}</li>`
+        ).join('') || '<li>Henüz kayıt yok.</li>';
+      } catch (err) {
+        postsContainer.innerHTML = '<div class="post"><p>İçerikler yüklenirken bir sorun oluştu.</p></div>';
+      }
+    }
+
+    loadSiteData();
+  </script>
 </body>
 </html>
